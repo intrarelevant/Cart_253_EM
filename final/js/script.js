@@ -5,7 +5,7 @@ let sliderBlur;
 let sliderShear;
 let colorPicker;
 let colorPalette;
-let sliderScanlines;
+let scanlinesCheckbox;
 
 async function setup() {
   colorPalette = await loadJSON("assets/colors.json");
@@ -16,6 +16,7 @@ async function setup() {
   sliderBlurr();
   sliderShearr();
   colorPickerr();
+  checkboxScanliness();
   // This function will update whenever a slider is updated // 
   renderText();
 }
@@ -37,6 +38,7 @@ function renderText() {
   textFont("Times New Roman");
   textSize(height / char.length);
   textAlign(CENTER, CENTER);
+  scale(1, 5);
   text(char, 0, 0);
   pop();
     // ensure the blur is applied before the scanlines // 
@@ -45,13 +47,15 @@ function renderText() {
     filter(BLUR, sliderBlur.value());
   }
   pop();
-// continue visual effects
-  drawScanLines(0, 0, width, height);
+  if (scanlinesCheckbox.checked()) {
+  drawScanLines(0, 0, width, height, 4, 2);
+}
 }
 
 // The functions below control the visual effects // 
 
-function drawScanLines(x, y, w, h, spacing = 3) { // halftone lines
+function drawScanLines(x, y, w, h, spacing) {
+  if (spacing === 0) {return};
   push();
   const palette = colorPalette.colors[colorPicker.value()];
   stroke(palette.background);
@@ -88,6 +92,12 @@ function colorPickerr() {
 
   colorPicker.selected("Raspberry");
   colorPicker.changed(renderText);
+}
+
+function checkboxScanliness() {
+scanlinesCheckbox = createCheckbox("Scanlines", true);
+scanlinesCheckbox.position(10, (height / 9) * 4);
+scanlinesCheckbox.changed(renderText);
 }
 
 // Manages the array with the text to display // 
