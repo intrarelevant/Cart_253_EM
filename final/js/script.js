@@ -1,6 +1,5 @@
 /**
- * prototype for a typography system, reworked and refactored.
- * Erica Mercier
+*typography tool
  */
 
 "use strict";
@@ -29,10 +28,12 @@ async function setup() {
   sliderBlurr();
   sliderShearr();
   colorPickerr();
+
+  // draw the text // 
+  renderText();
 }
 
 function draw(){
-  renderText();
   drawScanLines();
 }
 
