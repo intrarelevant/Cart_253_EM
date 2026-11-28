@@ -33,6 +33,7 @@ async function setup() {
 
 function draw(){
   renderText();
+  drawScanLines();
 }
 
 function renderText() {
@@ -60,9 +61,17 @@ function blurText(){
   filter(BLUR, sliderBlur.value());
 }
 
-function drawScanLines(){
+function drawScanLines(x,y, w, h, spacing = 4, alpha = 45){
+  push();
+  stroke(palette.background, alpha)
+  strokeWeight(1);
+  for (let scanlineY = y; 
+    lineY < y + h; 
+    lineY += spacing) {
+      line(x, scanlineY, x + w, scanlineY);
+  }
+  pop();
 
-  
 }
 
 /** SLIDERS */
