@@ -60,6 +60,10 @@ function blurText(){
   filter(BLUR, sliderBlur.value());
 }
 
+function drawScanLines(){
+
+  
+}
 
 /** SLIDERS */
 // create the sliders + sliders & user controls // 
