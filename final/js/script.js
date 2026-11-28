@@ -1,6 +1,6 @@
 "use strict";
 
-let char = "type something";
+let char = "!!!";
 let sliderBlur;
 let sliderShear;
 let colorPicker;
@@ -39,26 +39,26 @@ function renderText() {
   fill(palette.text);
   noStroke();
   textFont("Times New Roman");
-  textSize(height / char.length);
+  textSize(Math.max(36, height / Math.max(char.length, 1)));
+  textWrap(WORD);
   textAlign(CENTER, CENTER);
   scale(1/sliderSize.value(), sliderSize.value()/1);
-  text(char, 0, 0);
+  text(char, -width / 2 *0.8, -height / 2*0.8, width*0.8, height*0.8);
   pop();
     // ensure the blur is applied before the scanlines // 
   push();
   if (sliderBlur.value() > 0) {
     filter(BLUR, sliderBlur.value());
-  }
+  };
   pop();
   if (scanlinesCheckbox.checked()) {
-  drawScanLines(0, 0, width, height, 4, 2);
+  drawScanLines(0, 0, width, height, 4, 1);
 }
 }
 
 // The functions below control the visual effects // 
 
 function drawScanLines(x, y, w, h, spacing) {
-  if (spacing === 0) {return};
   push();
   const palette = colorPalette.colors[colorPicker.value()];
   stroke(palette.background);
@@ -104,7 +104,7 @@ function colorPickerr() {
 }
 
 function checkboxScanliness() {
-scanlinesCheckbox = createCheckbox("Scanlines", true);
+scanlinesCheckbox = createCheckbox("Scanlines", false);
 scanlinesCheckbox.position(10, (height / 9) * 4);
 scanlinesCheckbox.changed(renderText);
 }
