@@ -2,25 +2,30 @@
     "description":"List of color palettes",
     "colors":
     {
-        "Default": {
-            "text": "#131200",
-            "background": "#BFBDC1"
-        },
         "Salmon with Sage": {
             "text": "#E9806E",
-            "background": "#C0C781"
+            "background": "#C0C781",
+            "stroke": "#802392",
+            "shadow": "#E9D2F4"
         },
         "Raspberry": {
             "text": "#DB2955",
-            "background": "#9DA39A"
+            "background": "#9DA39A",
+            "stroke": "#DCED31",
+            "shadow": "#E396DF"
         },
         "Lettuce": {
             "text": "#B8B42D",
-            "background": "#3E363F"
+            "background": "#3E363F",
+            "stroke": "#345511",
+            "shadow": "#3F6634"
         },
+
         "Chestnut": {
             "text": "#823329",
-            "background": "#BFB8AD"
+            "background": "#BFB8AD",
+            "stroke": "#3C5A14",
+            "shadow": "#11270B"
         }
     }
 }

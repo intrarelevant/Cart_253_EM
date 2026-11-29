@@ -1,24 +1,28 @@
 "use strict";
 
-let char = "!!!";
+let char = "Hello";
 let sliderBlur;
 let sliderShear;
 let colorPicker;
 let colorPalette;
 let scanlinesCheckbox;
 let sliderSize;
+let strokesCheckbox;
 
 async function setup() {
+  // load the color palettes
   colorPalette = await loadJSON("assets/colors.json");
 
   angleMode(DEGREES);
   createCanvas(displayHeight * 0.95, displayHeight * 0.95);
+  
   // These functions create sliders // 
   sliderBlurr();
   sliderShearr();
   colorPickerr();
   sliderSizee()
   checkboxScanliness();
+  checkboxStrokes()
 
   // This function will update whenever a slider is updated // 
   renderText();
@@ -26,33 +30,35 @@ async function setup() {
 
 //* MAIN FUNCTION TO DISPLAY ON SCREEN *// 
 function renderText() {
-  const palette = colorPalette.colors[colorPicker.value()];
-  background(palette.background);
-  push();
+const palette = colorPalette.colors[colorPicker.value()];
+background(palette.background);
+
+push();
+// move the text to center
   translate(width / 2, height / 2);
   
-  // Shear the text using the Shear Slider values // 
-  shearX(sliderShear.value());
-  shearY(sliderShear.value());
+// text properties // 
+fill(palette.text);
+noStroke();
+if (strokesCheckbox.checked()) {
+  strokeWeight(10);
+  stroke(palette.stroke);
+}
+textFont("Times New Roman");
+textSize(Math.max(36, height / Math.max(char.length, 1)));
+textWrap(WORD);
+textAlign(CENTER, CENTER);
 
-  // render the text // 
-  fill(palette.text);
-  noStroke();
-  textFont("Times New Roman");
-  textSize(Math.max(36, height / Math.max(char.length, 1)));
-  textWrap(WORD);
-  textAlign(CENTER, CENTER);
+// shear the image // 
+shearX(sliderShear.value());
+shearY(sliderShear.value());
 
-
-  // scale
-
-  const amount = Number(sliderSize.value());
-const factor = 1 + Math.abs(amount);
-
-if (amount > 0) {
-  scale(factor, 1); // wider
-} else if (amount < 0) {
-  scale(1, factor); // taller
+// scale, depending onthe 
+const aspectRatio = 1 + abs(sliderSize.value());
+if (sliderSize.value() > 0) {
+  scale(aspectRatio, 1); // wider
+} else if (sliderSize.value() < 0) {
+  scale(1, aspectRatio); // taller
 }
 
   // write the text
@@ -85,7 +91,7 @@ function drawScanLines(x, y, w, h, spacing) {
   pop();
 };
 
-// Manage the sliders // 
+// Manage the sliders / controllers // 
 
 function sliderBlurr() { // blur
   sliderBlur = createSlider(0, 25, 0);
@@ -116,13 +122,19 @@ function colorPickerr() {
     colorPicker.option(name);
   }
   colorPicker.selected("Raspberry");
-  colorPicker.changed(renderText);
+  colorPicker.input(renderText);
 }
 
 function checkboxScanliness() {
 scanlinesCheckbox = createCheckbox("Scanlines", false);
 scanlinesCheckbox.position(10, (height / 9) * 4);
-scanlinesCheckbox.changed(renderText);
+scanlinesCheckbox.input(renderText);
+}
+
+function checkboxStrokes() {
+strokesCheckbox = createCheckbox("Stroke", false);
+strokesCheckbox.position(10, (height / 9) * 6);
+strokesCheckbox.input(renderText);
 }
 
 // Manages the array with the text to display // 
