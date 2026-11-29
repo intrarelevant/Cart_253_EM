@@ -37,11 +37,10 @@ async function setup() {
 function renderText() {
 const palette = colorPalette.colors[colorPicker.value()];
 background(palette.background);
-
 push();
-// move the text to center
-  translate(width / 2, height / 2);
-  
+translate(width / 2, height / 2); // fixes issues caused by shear
+handleScale(); // handles scaling & shearing at canvas level
+
 // text properties // 
 fill(palette.text);
 noStroke();
@@ -54,22 +53,10 @@ textFont(fontSelect.value());
 textSize(Math.max(36, height / Math.max(char.length, 1)));
 textWrap(WORD);
 textAlign(CENTER, CENTER);
+text(char, -width / 2 *0.8, -height / 2*0.8, width*0.8, height*0.8);
+pop();
 
-// scale / aspect ratio
-const aspectRatio = 1 + abs(sliderSize.value());
-if (sliderSize.value() > 0) {
-  scale(aspectRatio, 1); // wider
-} else if (sliderSize.value() < 0) {
-  scale(1, aspectRatio); // taller
-}
-// shear the image // 
-shearX(sliderShear.value());
-shearY(sliderShear.value());
 
-  // write the text
-  text(char, -width / 2 *0.8, -height / 2*0.8, width*0.8, height*0.8);
-  pop();
-  
   push();
   if (sliderBlur.value() > 0) {
     filter(BLUR, sliderBlur.value());
@@ -80,7 +67,7 @@ shearY(sliderShear.value());
   if (scanlinesCheckbox.checked()) {
   drawScanLines(0, 0, width, height, 4, 1);
 }
-}
+};
 
 // The functions below control the visual effects // 
 
@@ -95,6 +82,22 @@ function drawScanLines(x, y, w, h, spacing) {
   pop();
 };
 
+function handleScale()
+{
+  // shear the image // 
+shearX(sliderShear.value());
+shearY(sliderShear.value());
+
+  // scale / aspect ratio
+const aspectRatio = 1 + abs(sliderSize.value());
+if (sliderSize.value() > 0) {
+  scale(aspectRatio, 1); // wider
+} else if (sliderSize.value() < 0) {
+  scale(1, aspectRatio); // taller
+}
+
+  
+}
 // Manage the sliders / controllers // 
 
 function sliderBlurr() { // blur
@@ -167,7 +170,7 @@ function styleTextStyle() {
 // Manages the array with the text to display // 
 function keyTyped() {
   if (/^[a-z0-9 ]$/i.test(key)) {
-    char += key.toLowerCase();
+    char += key;
     renderText();
   }
 }

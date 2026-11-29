@@ -1,10 +1,24 @@
 # Final Project Journal
 
-## Saturday, November 21
+# Sunday, November 29
+
+I've continued working on the prototype as well as the presentation materials for next Wednesday's class. I've completed most of the typography effects that apply at the level of the entire visual. I'd also like to add more controls for the scanline and slider, and maybe one additional visual effect.
+
+I still need to complete per-letter transformations before class, as well as the exports for the functionality to be complete. I've decided to remove re-ordering the functions from my scope. I didn't found it created significantly more compelling visual effects. Using the data and .json file have made it significantly easier to create larger arrays. 
+
+An additional item I want to work on is the UX for the sliders, checkboxes, and selections. I've found that I can style them using html/css. I'd like to maybe use some neater radio buttons, clearer labels, etc. as it currently isn't immediately obvious what is doing what. I also intend on refactoring the code before handing in, as it's gotten a bit messy.
+
+While I find that typography is great for driving simple visual effects I don't feel like I'm making sufficient connections to my broader practices/artistic interests. I am hopeful that making more innovative/detailed text effects at the letter level will let me create more complex effects.
+
+Image progress for the current state:
+
+![Process photo](/final/assets/images/journalimage.png)
+
+# Saturday, November 21
 
 My first step to this project is to define my objectives. Basing myself on my past prototypes, I will create a typography tool that can work off a short sentence. The goal is to allow the user to create abstract or more legible 
 
-## Goals
+### Goals
 The user will be able to create and modify simple typographic effects.
 
 ## Features
