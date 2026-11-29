@@ -1,0 +1,21 @@
+{
+  "fonts": [
+    { "name": "Arial", "family": "sans-serif" },
+    { "name": "Arial Black", "family": "sans-serif" },
+    { "name": "Comic Sans MS", "family": "cursive" },
+    { "name": "Courier New", "family": "monospace" },
+    { "name": "Georgia", "family": "serif" },
+    { "name": "Impact", "family": "sans-serif" },
+    { "name": "Lucida Console", "family": "monospace" },
+    { "name": "Tahoma", "family": "sans-serif" },
+    { "name": "Times New Roman", "family": "serif" },
+    { "name": "Trebuchet MS", "family": "sans-serif" },
+    { "name": "Verdana", "family": "sans-serif" }
+  ],
+  "textStyles": [
+    "NORMAL",
+    "ITALIC",
+    "BOLD",
+    "BOLDITALIC"
+  ]
+}

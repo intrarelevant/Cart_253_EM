@@ -15,7 +15,6 @@ The following actions can be done at the level of the entire canvas:
 - The user can export the result as an image.
 - The user can specify the resolution of the image.
 - The user can select a pre-specified color palette
-- The user can determine the order of certain operations to adjust some visual effects. For example, the user could change the font size, then apply blur.
 
 ### Typography level 
 
@@ -25,7 +24,6 @@ The following transformations will be able to be applied at the level of the ent
 - Shear the text
 - Scale X, Y
 - Select the font family
-- Apply a grid layout or a line layout
 - Interrupt the text via an item the background color (eg. applying an array of horizontal lines)
 - Adjust the outline   
 

@@ -1,18 +1,21 @@
 "use strict";
 
-let char = "Hello";
+let char = "The user can achieve a number of visual effects.";
 let sliderBlur;
 let sliderShear;
 let colorPicker;
 let colorPalette;
+let fontData;
+let fontSelect;
 let scanlinesCheckbox;
 let sliderSize;
 let strokesCheckbox;
+let styleSelect;
 
 async function setup() {
   // load the color palettes
   colorPalette = await loadJSON("assets/colors.json");
-
+  fontData = await loadJSON("assets/fonts.json");
   angleMode(DEGREES);
   createCanvas(displayHeight * 0.95, displayHeight * 0.95);
   
@@ -22,7 +25,9 @@ async function setup() {
   colorPickerr();
   sliderSizee()
   checkboxScanliness();
-  checkboxStrokes()
+  checkboxStrokes();
+  styleTextStyle();
+  styleText();
 
   // This function will update whenever a slider is updated // 
   renderText();
@@ -41,31 +46,30 @@ push();
 fill(palette.text);
 noStroke();
 if (strokesCheckbox.checked()) {
-  strokeWeight(10);
+  strokeWeight(1);
   stroke(palette.stroke);
 }
-textFont("Times New Roman");
+textStyle(styleSelect.value())
+textFont(fontSelect.value());
 textSize(Math.max(36, height / Math.max(char.length, 1)));
 textWrap(WORD);
 textAlign(CENTER, CENTER);
 
-// shear the image // 
-shearX(sliderShear.value());
-shearY(sliderShear.value());
-
-// scale, depending onthe 
+// scale / aspect ratio
 const aspectRatio = 1 + abs(sliderSize.value());
 if (sliderSize.value() > 0) {
   scale(aspectRatio, 1); // wider
 } else if (sliderSize.value() < 0) {
   scale(1, aspectRatio); // taller
 }
+// shear the image // 
+shearX(sliderShear.value());
+shearY(sliderShear.value());
 
   // write the text
   text(char, -width / 2 *0.8, -height / 2*0.8, width*0.8, height*0.8);
   pop();
   
-  // ensure the blur is applied before the scanlines // 
   push();
   if (sliderBlur.value() > 0) {
     filter(BLUR, sliderBlur.value());
@@ -135,6 +139,29 @@ function checkboxStrokes() {
 strokesCheckbox = createCheckbox("Stroke", false);
 strokesCheckbox.position(10, (height / 9) * 6);
 strokesCheckbox.input(renderText);
+}
+
+function styleText() {
+  fontSelect = createSelect();
+  fontSelect.position(10, (height / 9) * 6.5);
+
+  for (const font of fontData.fonts) {
+    fontSelect.option(font.name);
+  };
+  fontSelect.selected("Georgia");
+  fontSelect.input(renderText);
+}
+
+function styleTextStyle() {
+  styleSelect = createSelect();
+  styleSelect.position(10, (height / 9) * 7.5);
+
+  for (const style of fontData.textStyles) {
+    styleSelect.option(style);
+  }
+
+  styleSelect.selected("NORMAL");
+  styleSelect.input(renderText);
 }
 
 // Manages the array with the text to display // 
