@@ -42,15 +42,31 @@ function renderText() {
   textSize(Math.max(36, height / Math.max(char.length, 1)));
   textWrap(WORD);
   textAlign(CENTER, CENTER);
-  scale(1/sliderSize.value(), sliderSize.value()/1);
+
+
+  // scale
+
+  const amount = Number(sliderSize.value());
+const factor = 1 + Math.abs(amount);
+
+if (amount > 0) {
+  scale(factor, 1); // wider
+} else if (amount < 0) {
+  scale(1, factor); // taller
+}
+
+  // write the text
   text(char, -width / 2 *0.8, -height / 2*0.8, width*0.8, height*0.8);
   pop();
-    // ensure the blur is applied before the scanlines // 
+  
+  // ensure the blur is applied before the scanlines // 
   push();
   if (sliderBlur.value() > 0) {
     filter(BLUR, sliderBlur.value());
   };
   pop();
+  
+  // Add scanlines if the boxes are checked
   if (scanlinesCheckbox.checked()) {
   drawScanLines(0, 0, width, height, 4, 1);
 }
@@ -86,7 +102,7 @@ function sliderShearr() { // shear text
 }
 
 function sliderSizee() { // text aspect ratio
-  sliderSize = createSlider(1, 5, 1, 0.1);
+  sliderSize = createSlider(-5, 5, 0, 0.1);
   sliderSize.position(10, (height / 9) * 5);
   sliderSize.size(100);
   sliderSize.input(renderText);
