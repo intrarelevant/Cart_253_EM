@@ -11,6 +11,7 @@ let scanlinesCheckbox;
 let sliderSize;
 let strokesCheckbox;
 let styleSelect;
+let letterSpacing;
 
 async function setup() {
   // load the color palettes
@@ -26,6 +27,7 @@ async function setup() {
   sliderSizee()
   checkboxScanliness();
   checkboxStrokes();
+  sliderLetterSpacing();
   styleTextStyle();
   styleText();
 
@@ -40,7 +42,6 @@ background(palette.background);
 push();
 translate(width / 2, height / 2); // fixes issues caused by shear
 handleScale(); // handles scaling & shearing at canvas level
-
 // text properties // 
 fill(palette.text);
 noStroke();
@@ -54,17 +55,8 @@ textSize(Math.max(36, height / Math.max(char.length, 1)));
 textWrap(WORD);
 textAlign(CENTER, CENTER);
 // drawLetters(string, x, y, letter spacing)
-drawLetters(char, -width*0.25, 0, 0);
- 
-pop();
-
-
-  push();
-  if (sliderBlur.value() > 0) {
-    filter(BLUR, sliderBlur.value());
-  };
-  pop();
-  
+drawLetters(char, -width * 0.25, 0, letterSpacing.value());pop();
+    
   // Add scanlines if the boxes are checked
   if (scanlinesCheckbox.checked()) {
   drawScanLines(0, 0, width, height, 4, 1);
@@ -73,11 +65,16 @@ pop();
 
 // draw letters individually
 
-function drawLetters(str, x, y, spacing = 0) {
+function drawLetters(str, x, y, spacing) {
   textAlign(LEFT, CENTER);
+  randomSeed(1);
   for (let i = 0; i < str.length; i++) {
-    text(str[i], x, y);
+    text(str[i], x, y+ random(-spacing,spacing));
     x += textWidth(str[i]) + random(-spacing,spacing);
+ 
+  if (sliderBlur.value() > 0) {
+    filter(BLUR, sliderBlur.value());
+  };
   }
 }
 
@@ -113,7 +110,7 @@ if (sliderSize.value() > 0) {
 // Manage the sliders / controllers // 
 
 function sliderBlurr() { // blur
-  sliderBlur = createSlider(0, 25, 0);
+  sliderBlur = createSlider(0, 5, 0.1);
   sliderBlur.position(10, height / 9);
   sliderBlur.size(100);
   sliderBlur.input(renderText);
@@ -177,6 +174,13 @@ function styleTextStyle() {
 
   styleSelect.selected("NORMAL");
   styleSelect.input(renderText);
+}
+
+function sliderLetterSpacing() { // text letter spacing
+  letterSpacing = createSlider(0, 50, 0, 1);
+  letterSpacing.position(10, (height / 10) * 5);
+  letterSpacing.size(100);
+  letterSpacing.input(renderText);
 }
 
 // Manages the array with the text to display // 
