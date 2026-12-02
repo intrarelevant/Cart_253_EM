@@ -1,6 +1,6 @@
 "use strict";
 // adding a comment to clock in.. 
-let char = "Per letter modifications";
+let char = "A";
 let sliderBlur;
 let sliderShear;
 let colorPicker;
