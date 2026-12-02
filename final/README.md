@@ -2,6 +2,9 @@
 
 An interactive typography tool built with p5.js. Type text directly onto the canvas, then shape it with sliders, dropdowns, and checkboxes to create zany, sophisticated lettering.
 
+Play with it [here](https://intrarelevant.github.io/Cart_253_EM/final/index.html).
+
+
 ## Features
  
 - **Live typing**: text updates on the canvas as you type
@@ -11,7 +14,7 @@ An interactive typography tool built with p5.js. Type text directly onto the can
 - **Shear**: skew the whole composition
 - **Text aspect ratio**: stretch the text wider or taller
 - **Color palettes**: switch between palettes defined in a JSON file
-- **Fonts and text styles**: choose from fonts and styles defined in a JSON file
+- **Fonts and text styles**: choose from system fonts and color palette
 - **Stroke**: toggle an outline around the letters
 - **Scanlines**: toggle a retro scanline overlay
 
