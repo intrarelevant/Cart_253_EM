@@ -1,12 +1,30 @@
-# Final Project - Typography tool 
+# Little Typing Tool by Erica Mercier
 
+An interactive typography tool built with p5.js. Type text directly onto the canvas, then shape it with sliders, dropdowns, and checkboxes to create zany, sophisticated lettering.
+
+## Features
+ 
+- **Live typing**: text updates on the canvas as you type
+- **Per-letter drawing**: each letter is drawn individually, so effects can be applied letter by letter
+- **Letter spacing**: adjust the gap between letters
+- **Blur**: a blur that compounds across the line, so earlier letters are blurred more than later ones
+- **Shear**: skew the whole composition
+- **Text aspect ratio**: stretch the text wider or taller
+- **Color palettes**: switch between palettes defined in a JSON file
+- **Fonts and text styles**: choose from fonts and styles defined in a JSON file
+- **Stroke**: toggle an outline around the letters
+- **Scanlines**: toggle a retro scanline overlay
+
+## Known limitations
+ 
+- Text is drawn on a single line and does not wrap.
+- The blur runs on the whole canvas after every letter, so it can get slow with long text or a large canvas.
+- Canvas size is based on the screen height, so the layout is designed for desktop displays.
 
 ## Attribution
 
 > - This project uses [p5.js](https://p5js.org).
 
 ## License
-
-This bit could include the license you want to apply to your work. For example:
 
 > This project is licensed under a Creative Commons Attribution ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.en)) license with the exception of libraries and other components with their own licenses.
