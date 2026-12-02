@@ -26,6 +26,34 @@
             "background": "#BFB8AD",
             "stroke": "#3C5A14",
             "shadow": "#11270B"
+        },
+
+        "Mint Chocolate": {
+            "text": "#563635",
+            "background": "#78C091",
+            "stroke": "#6E9075",
+            "shadow": "#5B6057"
+        },
+
+        "Cranberry": {
+            "text": "#88292F",
+            "background": "#A77464",
+            "stroke": "#A27E8E",
+            "shadow": "#2E1E0F"
+        },
+
+        "Dried Herbs": {
+            "text": "#ACAD94",
+            "background": "#D8D4D5",
+            "stroke": "#6E7271",
+            "shadow": "#E2E2E2"
+        },
+
+        "Pumpkin Spice": {
+            "text": "#FF8C42",
+            "background": "#A23E48",
+            "stroke": "#FF3C38",
+            "shadow": "#FFF275"
         }
     }
 }

@@ -111,7 +111,7 @@ if (sliderSize.value() > 0) {
 
 function sliderBlurr() { // blur
   sliderBlur = createSlider(0, 5, 0.1);
-  sliderBlur.position(10, height / 9);
+  sliderBlur.position(10, height / 20);
   sliderBlur.size(100);
   sliderBlur.input(renderText);
 }
@@ -194,9 +194,10 @@ function keyTyped() {
 function keyPressed(event) {
   if (event.key === "Backspace") {
     event.preventDefault();
-
     char = char.slice(0, -1);
-    renderText();
-    return false;
+    renderText();}
+  else if (key === '=') {
+    img.save('type', 'png');
+     return false;
   }
 }
