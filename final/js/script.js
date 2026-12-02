@@ -1,6 +1,6 @@
 "use strict";
 // adding a comment to clock in.. 
-let char = "The user can achieve a number of visual effects.";
+let char = "Per letter modifications";
 let sliderBlur;
 let sliderShear;
 let colorPicker;
@@ -53,7 +53,9 @@ textFont(fontSelect.value());
 textSize(Math.max(36, height / Math.max(char.length, 1)));
 textWrap(WORD);
 textAlign(CENTER, CENTER);
-text(char, -width / 2 *0.8, -height / 2*0.8, width*0.8, height*0.8);
+// drawLetters(string, x, y, letter spacing)
+drawLetters(char, -width*0.25, 0, 0);
+ 
 pop();
 
 
@@ -68,6 +70,16 @@ pop();
   drawScanLines(0, 0, width, height, 4, 1);
 }
 };
+
+// draw letters individually
+
+function drawLetters(str, x, y, spacing = 0) {
+  textAlign(LEFT, CENTER);
+  for (let i = 0; i < str.length; i++) {
+    text(str[i], x, y);
+    x += textWidth(str[i]) + random(-spacing,spacing);
+  }
+}
 
 // The functions below control the visual effects // 
 
