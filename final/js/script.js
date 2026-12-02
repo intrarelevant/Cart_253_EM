@@ -1,6 +1,6 @@
 "use strict";
 // adding a comment to clock in.. 
-let char = "A";
+let char = "Say Something";
 let sliderBlur;
 let sliderShear;
 let colorPicker;
@@ -110,17 +110,17 @@ if (sliderSize.value() > 0) {
 // Manage the sliders / controllers // 
 
 function colorPickerr() {
-  colorPicker = createSelect();
+  colorPicker = createSelect(); // COLORS
   colorPicker.position(10, (height / 20) * 1);
 
   for (const name of Object.keys(colorPalette.colors)) {
     colorPicker.option(name);
   }
-  colorPicker.selected("Raspberry");
+  colorPicker.selected("Cranberry");
   colorPicker.input(renderText);
 }
 
-function styleText() {
+function styleText() { // FONT
   fontSelect = createSelect();
   fontSelect.position(10, (height / 20) * 2);
 
@@ -132,59 +132,54 @@ function styleText() {
 }
 
 function styleTextStyle() {
-  styleSelect = createSelect();
+  styleSelect = createSelect(); // FONT STYLE
   styleSelect.position(10, (height / 20) * 3);
-
   for (const style of fontData.textStyles) {
     styleSelect.option(style);
   }
-
   styleSelect.selected("NORMAL");
   styleSelect.input(renderText);
 }
 
-function sliderShearr() { // shear text
+function sliderShearr() { // SHEAR
   sliderShear = createSlider(-10, 10, 0);
   sliderShear.position(10, (height / 20) * 5);
   sliderShear.size(100);
   sliderShear.input(renderText);
 }
 
-function sliderSizee() { // text aspect ratio
+function sliderSizee() { // ASPECT RATIO
   sliderSize = createSlider(-5, 5, 0, 0.1);
   sliderSize.position(10, (height / 20) * 6);
   sliderSize.size(100);
   sliderSize.input(renderText);
 }
 
-function sliderLetterSpacing() { // text letter spacing
+function sliderLetterSpacing() { // LETTER POSITION RANDOMNESS
   letterSpacing = createSlider(0, 50, 0, 1);
   letterSpacing.position(10, (height / 20) * 8);
   letterSpacing.size(100);
   letterSpacing.input(renderText);
 }
 
-function sliderBlurr() { // blur
+function sliderBlurr() { // BLUR
   sliderBlur = createSlider(0, 5, 0.1);
   sliderBlur.position(10, (height / 20) * 9);
   sliderBlur.size(100);
   sliderBlur.input(renderText);
 }
 
-function checkboxScanliness() {
+function checkboxScanliness() { //SCANLINES
 scanlinesCheckbox = createCheckbox("Scanlines", false);
 scanlinesCheckbox.position(10, (height / 20) * 10);
 scanlinesCheckbox.input(renderText);
 }
 
-function checkboxStrokes() {
+function checkboxStrokes() { //STROKE/OUTLINE
 strokesCheckbox = createCheckbox("Stroke", false);
 strokesCheckbox.position(10, (height / 20) * 11);
 strokesCheckbox.input(renderText);
 }
-
-
-
 
 // Manages the array with the text to display // 
 function keyTyped() {
