@@ -1,6 +1,6 @@
 "use strict";
 // adding a comment to clock in.. 
-let char = "Say Something";
+let char = "thequickbrownfoxjumpsoverthelazydog";
 let sliderBlur;
 let sliderShear;
 let colorPicker;
@@ -55,7 +55,7 @@ textSize(Math.max(36, height / Math.max(char.length, 1)));
 textWrap(WORD);
 textAlign(CENTER, CENTER);
 // drawLetters(string, x, y, letter spacing)
-drawLetters(char, -width * 0.25, 0, letterSpacing.value());pop();
+drawLetters(char, -width * 0.35, 0, letterSpacing.value());pop();
     
   // Add scanlines if the boxes are checked
   if (scanlinesCheckbox.checked()) {
