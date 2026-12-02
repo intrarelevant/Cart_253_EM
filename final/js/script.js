@@ -1,5 +1,5 @@
 "use strict";
-
+// adding a comment to clock in.. 
 let char = "The user can achieve a number of visual effects.";
 let sliderBlur;
 let sliderShear;
