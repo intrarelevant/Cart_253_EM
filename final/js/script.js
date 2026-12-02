@@ -67,7 +67,7 @@ drawLetters(char, -width * 0.25, 0, letterSpacing.value());pop();
 
 function drawLetters(str, x, y, spacing) {
   textAlign(LEFT, CENTER);
-  randomSeed(1);
+  randomSeed(304);
   for (let i = 0; i < str.length; i++) {
     text(str[i], x, y+ random(-spacing,spacing));
     x += textWidth(str[i]) + random(-spacing,spacing);
