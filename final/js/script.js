@@ -1,17 +1,25 @@
 "use strict";
 
-let char = "A";
-let sliderBlur;
-let sliderShear;
+let displayText = "A";
+
+let controls = {
+  blur: null,
+  shear: null,
+  size: null,
+  spacing: null,
+  color: null,
+  font: null,
+  fontStyle: null,
+  scanlines: null,
+  stroke: null,
+};
 let colorPicker;
 let colorPalette;
 let fontData;
 let fontSelect;
 let scanlinesCheckbox;
-let sliderSize;
 let strokesCheckbox;
 let styleSelect;
-let letterSpacing;
 
 async function setup() {
   // load the color palettes
@@ -21,10 +29,10 @@ async function setup() {
   createCanvas(displayHeight * 0.95, displayHeight * 0.95);
   
   // These functions create sliders // 
-  sliderBlurr();
-  sliderShearr();
+  sliderBlur();
+  sliderShear();
   colorPickerr();
-  sliderSizee()
+  sliderSize()
   checkboxScanliness();
   checkboxStrokes();
   sliderLetterSpacing();
@@ -51,11 +59,11 @@ if (strokesCheckbox.checked()) {
 }
 textStyle(styleSelect.value())
 textFont(fontSelect.value());
-textSize(Math.max(36, height / Math.max(char.length, 1)));
+textSize(Math.max(36, height / Math.max(displayText.length, 1)));
 textWrap(WORD);
 textAlign(CENTER, CENTER);
 // drawLetters(string, x, y, letter spacing)
-drawLetters(char, -width * 0.35, 0, letterSpacing.value());pop();
+drawLetters(displayText, -width * 0.35, 0, controls.spacing.value());pop();
     
   // Add scanlines if the boxes are checked
   if (scanlinesCheckbox.checked()) {
@@ -72,8 +80,8 @@ function drawLetters(str, x, y, spacing) {
     text(str[i], x, y+ random(-spacing,spacing));
     x += textWidth(str[i]) + random(-spacing,spacing);
  
-  if (sliderBlur.value() > 0) {
-    filter(BLUR, sliderBlur.value());
+  if (controls.blur.value() > 0) {
+    filter(BLUR, controls.blur.value());
   };
   }
 }
@@ -94,14 +102,14 @@ function drawScanLines(x, y, w, h, spacing) {
 function handleScale()
 {
   // shear the image // 
-shearX(sliderShear.value());
-shearY(sliderShear.value());
+shearX(controls.shear.value());
+shearY(controls.shear.value());
 
   // scale / aspect ratio
-const aspectRatio = 1 + abs(sliderSize.value());
-if (sliderSize.value() > 0) {
+const aspectRatio = 1 + abs(controls.size.value());
+if (controls.size.value() > 0) {
   scale(aspectRatio, 1); // wider
-} else if (sliderSize.value() < 0) {
+} else if (controls.size.value() < 0) {
   scale(1, aspectRatio); // taller
 }
 
@@ -141,32 +149,32 @@ function styleTextStyle() {
   styleSelect.input(renderText);
 }
 
-function sliderShearr() { // SHEAR
-  sliderShear = createSlider(-10, 10, 0);
-  sliderShear.position(10, (height / 20) * 5);
-  sliderShear.size(100);
-  sliderShear.input(renderText);
+function sliderShear() { // SHEAR
+  controls.shear = createSlider(-10, 10, 0);
+  controls.shear.position(10, (height / 20) * 5);
+  controls.shear.size(100);
+  controls.shear.input(renderText);
 }
 
-function sliderSizee() { // ASPECT RATIO
-  sliderSize = createSlider(-5, 5, 0, 0.1);
-  sliderSize.position(10, (height / 20) * 6);
-  sliderSize.size(100);
-  sliderSize.input(renderText);
+function sliderSize() { // ASPECT RATIO
+  controls.size = createSlider(-5, 5, 0, 0.1);
+  controls.size.position(10, (height / 20) * 6);
+  controls.size.size(100);
+  controls.size.input(renderText);
 }
 
 function sliderLetterSpacing() { // LETTER POSITION RANDOMNESS
-  letterSpacing = createSlider(0, 50, 0, 1);
-  letterSpacing.position(10, (height / 20) * 8);
-  letterSpacing.size(100);
-  letterSpacing.input(renderText);
+  controls.spacing = createSlider(0, 50, 0, 1);
+  controls.spacing.position(10, (height / 20) * 8);
+  controls.spacing.size(100);
+  controls.spacing.input(renderText);
 }
 
-function sliderBlurr() { // BLUR
-  sliderBlur = createSlider(0, 5, 0.1);
-  sliderBlur.position(10, (height / 20) * 9);
-  sliderBlur.size(100);
-  sliderBlur.input(renderText);
+function sliderBlur() { // BLUR
+  controls.blur = createSlider(0, 5, 0.1);
+  controls.blur.position(10, (height / 20) * 9);
+  controls.blur.size(100);
+  controls.blur.input(renderText);
 }
 
 function checkboxScanliness() { //SCANLINES
@@ -184,7 +192,7 @@ strokesCheckbox.input(renderText);
 // Manages the array with the text to display // 
 function keyTyped() {
   if (/^[a-z0-9 ]$/i.test(key)) {
-    char += key;
+    displayText += key;
     renderText();
   }
 }
@@ -192,7 +200,7 @@ function keyTyped() {
 function keyPressed(event) {
   if (event.key === "Backspace") {
     event.preventDefault();
-    char = char.slice(0, -1);
+    displayText = displayText.slice(0, -1);
     renderText();}
   else if (key === '=') {
     img.save('type', 'png');
