@@ -4,9 +4,7 @@ An interactive typography tool built with p5.js. Type text directly onto the can
 
 Play with it [here](https://intrarelevant.github.io/Cart_253_EM/final/index.html).
 
-## Samples 
 
-![Menu](assets/sampleoutput.png)
 
 ## Features
  
@@ -20,6 +18,11 @@ Play with it [here](https://intrarelevant.github.io/Cart_253_EM/final/index.html
 - **Fonts and text styles**: choose from system fonts and color palette
 - **Stroke**: toggle an outline around the letters
 - **Scanlines**: toggle a retro scanline overlay
+
+## Examples 
+
+![Menu](assets/sampleoutput.png)
+![erica](assets/sampleoutput_1.png)      
 
 ## Known limitations
  
