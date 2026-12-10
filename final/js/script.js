@@ -1,6 +1,13 @@
 "use strict";
 
 let displayText = "A";
+let fontData;
+
+let data = {
+  color: null,
+  font: null,
+};
+
 
 let controls = {
   blur: null,
@@ -13,17 +20,10 @@ let controls = {
   scanlines: null,
   stroke: null,
 };
-let colorPicker;
-let colorPalette;
-let fontData;
-let fontSelect;
-let scanlinesCheckbox;
-let strokesCheckbox;
-let styleSelect;
 
 async function setup() {
   // load the color palettes
-  colorPalette = await loadJSON("assets/colors.json");
+  data.color = await loadJSON("assets/colors.json");
   fontData = await loadJSON("assets/fonts.json");
   angleMode(DEGREES);
   createCanvas(displayHeight * 0.95, displayHeight * 0.95);
@@ -31,9 +31,9 @@ async function setup() {
   // These functions create sliders // 
   sliderBlur();
   sliderShear();
-  colorPickerr();
+  colorPicker();
   sliderSize()
-  checkboxScanliness();
+  checkboxScanlines();
   checkboxStrokes();
   sliderLetterSpacing();
   styleTextStyle();
@@ -45,7 +45,7 @@ async function setup() {
 
 //* MAIN FUNCTION TO DISPLAY ON SCREEN *// 
 function renderText() {
-const palette = colorPalette.colors[colorPicker.value()];
+let palette = data.color.colors[controls.color.value()];
 background(palette.background);
 push();
 translate(width / 2, height / 2); // fixes issues caused by shear
@@ -53,12 +53,12 @@ handleScale(); // handles scaling & shearing at canvas level
 // text properties // 
 fill(palette.text);
 noStroke();
-if (strokesCheckbox.checked()) {
+if (controls.stroke.checked()) {
   strokeWeight(1);
   stroke(palette.stroke);
 }
 textStyle(styleSelect.value())
-textFont(fontSelect.value());
+textFont(controls.font.value());
 textSize(Math.max(36, height / Math.max(displayText.length, 1)));
 textWrap(WORD);
 textAlign(CENTER, CENTER);
@@ -66,7 +66,7 @@ textAlign(CENTER, CENTER);
 drawLetters(displayText, -width * 0.35, 0, controls.spacing.value());pop();
     
   // Add scanlines if the boxes are checked
-  if (scanlinesCheckbox.checked()) {
+  if (controls.scanlines.checked()) {
   drawScanLines(0, 0, width, height, 4, 1);
 }
 };
@@ -90,7 +90,7 @@ function drawLetters(str, x, y, spacing) {
 
 function drawScanLines(x, y, w, h, spacing) {
   push();
-  const palette = colorPalette.colors[colorPicker.value()];
+  const palette = data.color.colors[controls.color.value()];
   stroke(palette.background);
   strokeWeight(3); // Keep this below spacing to leave gaps between lines
   for (let scanlineY = y; scanlineY < y + h; scanlineY += spacing) {
@@ -117,40 +117,40 @@ if (controls.size.value() > 0) {
 }
 // Manage the sliders / controllers // 
 
-function colorPickerr() {
-  colorPicker = createSelect(); // COLORS
-  colorPicker.position(10, (height / 20) * 1);
+function colorPicker() {
+  controls.color = createSelect(); // COLORS
+  controls.color.position(10, (height / 20) * 1);
 
-  for (const name of Object.keys(colorPalette.colors)) {
-    colorPicker.option(name);
+  for (const name of Object.keys(data.color.colors)) {
+    controls.color.option(name);
   }
-  colorPicker.selected("Cranberry");
-  colorPicker.input(renderText);
+  controls.color.selected("Cranberry");
+  controls.color.input(renderText);
 }
 
 function styleText() { // FONT
-  fontSelect = createSelect();
-  fontSelect.position(10, (height / 20) * 2);
+  controls.font = createSelect();
+  controls.font.position(10, (height / 20) * 2);
 
   for (const font of fontData.fonts) {
-    fontSelect.option(font.name);
+    controls.font.option(font.name);
   };
-  fontSelect.selected("Georgia");
-  fontSelect.input(renderText);
+  controls.font.selected("Georgia");
+  controls.font.input(renderText);
 }
 
 function styleTextStyle() {
-  styleSelect = createSelect(); // FONT STYLE
-  styleSelect.position(10, (height / 20) * 3);
+  controls.style = createSelect(); // FONT STYLE
+  controls.style.position(10, (height / 20) * 3);
   for (const style of fontData.textStyles) {
-    styleSelect.option(style);
+    controls.style.option(style);
   }
-  styleSelect.selected("NORMAL");
-  styleSelect.input(renderText);
+  controls.style.selected("NORMAL");
+  controls.style.input(renderText);
 }
 
 function sliderShear() { // SHEAR
-  controls.shear = createSlider(-10, 10, 0);
+  controls.shear = createSlider("Shear", -10, 10, 0);
   controls.shear.position(10, (height / 20) * 5);
   controls.shear.size(100);
   controls.shear.input(renderText);
@@ -177,16 +177,16 @@ function sliderBlur() { // BLUR
   controls.blur.input(renderText);
 }
 
-function checkboxScanliness() { //SCANLINES
-scanlinesCheckbox = createCheckbox("Scanlines", false);
-scanlinesCheckbox.position(10, (height / 20) * 10);
-scanlinesCheckbox.input(renderText);
+function checkboxScanlines() { //SCANLINES
+controls.scanlines = createCheckbox("Scanlines", false);
+controls.scanlines.position(10, (height / 20) * 10);
+controls.scanlines.input(renderText);
 }
 
 function checkboxStrokes() { //STROKE/OUTLINE
-strokesCheckbox = createCheckbox("Stroke", false);
-strokesCheckbox.position(10, (height / 20) * 11);
-strokesCheckbox.input(renderText);
+controls.stroke = createCheckbox("Stroke", false);
+controls.stroke.position(10, (height / 20) * 11);
+controls.stroke.input(renderText);
 }
 
 // Manages the array with the text to display // 
