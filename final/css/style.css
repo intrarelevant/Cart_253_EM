@@ -1,7 +1,6 @@
 /*********************************************
 
-The CSS controls the style of the drop downs, checkboxes, and so on.
-// nb: ai generated with slight modification to colors
+// nb: ai generated with slight modifications to colors
 
 **********************************************/
 :root {
@@ -22,6 +21,9 @@ body {
   align-content: center;
   height: 100vh; /* Body is the height of the viewport */
   overflow: hidden; /* Hide anything that goes off the window size */
+  font-family: var(--ui-font);
+  font-size: 10px;
+  color: var(--ui-fg)
 }
 
 /* Shared base for everything p5 creates */

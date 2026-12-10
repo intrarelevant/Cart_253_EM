@@ -24,9 +24,10 @@ async function setup() {
   // load the color palettes
   data.color = await loadJSON("assets/colors.json");
   fontData = await loadJSON("assets/fonts.json");
+  
+  // create the canvas and the html sliders.
   angleMode(DEGREES);
   createCanvas(displayHeight * 0.95, displayHeight * 0.95); // square
-
   setupSliders();   // This function creates sliders //
 
 // drop downs
@@ -182,20 +183,24 @@ controls.stroke.input(renderText);
 }
 
 // Manages the array with the text to display // 
-function keyTyped() {
-  if (/^[a-z0-9 ]$/i.test(key)) {
-    displayText += key;
-    renderText();
-  }
+function keyTyped(event) {
+  // Don't add the "s" from the save shortcut to the canvas text.
+  if (event.ctrlKey || event.metaKey) return false;
+  displayText += key;
+  renderText();
 }
 
 function keyPressed(event) {
   if (event.key === "Backspace") {
     event.preventDefault();
     displayText = displayText.slice(0, -1);
-    renderText();}
-  else if (key === '=') {
-    img.save('type', 'png');
-     return false;
+    renderText();
+    return false;
+  }
+
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
+    event.preventDefault();
+    saveCanvas("type", "png");
+    return false;
   }
 }
