@@ -1,5 +1,12 @@
 # Final Project Journal
 
+# Wednesday, December 9
+
+I'd completed the presentation assets [here](assets/CART253-PRESENTATION-1.pdf) and completed the per-character actions around displacement, aspect ratio prior to the presentation. The main tension in the work seemed to be around the typographic hierarchy. Though it's preserved in some sense through the array being rendered in order, as the effects are applied and layered, the text can quickly go from something legible to illegible, from a sign to a shape. For me, this joins a bit more on my broader work and research interests.
+
+Prior to the submission I've refactored the slider creation, variables, as well as the text typing functionality. I also added a ctrl-s hotkey to make the image more useable. 
+
+
 # Sunday, November 29
 
 I've continued working on the prototype as well as the presentation materials for next Wednesday's class. I've completed most of the typography effects that apply at the level of the entire visual. I'd also like to add more controls for the scanline and slider, and maybe one additional visual effect.

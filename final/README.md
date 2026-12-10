@@ -4,7 +4,7 @@ An interactive typography tool built with p5.js. Type text directly onto the can
 
 Play with it [here](https://intrarelevant.github.io/Cart_253_EM/final/index.html).
 
-
+See the intent [here](assets/CART253-PRESENTATION-1.pdf)
 
 ## Features
  
