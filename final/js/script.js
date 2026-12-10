@@ -25,27 +25,27 @@ async function setup() {
   data.color = await loadJSON("assets/colors.json");
   fontData = await loadJSON("assets/fonts.json");
   angleMode(DEGREES);
-  createCanvas(displayHeight * 0.95, displayHeight * 0.95);
-  
-  // This function creates sliders //
-  setupSliders(); 
+  createCanvas(displayHeight * 0.95, displayHeight * 0.95); // square
 
+  setupSliders();   // This function creates sliders //
 
-  colorPicker();
+// drop downs
+  pickColor();
+  pickTextStyle();
+  pickFont();
+
+// checkboxes
   checkboxScanlines();
   checkboxStrokes();
-  styleTextStyle();
-  styleText();
 
-  // This function will update whenever a slider is updated // 
+// This function will update whenever a slider is updated // 
   renderText();
 }
 
-s
-// additional sliders can be added here. 
-//parameters:  labelText, min, max, value, step, y position //
 
 function setupSliders() {
+// additional sliders can be added here. 
+//parameters:  labelText, min, max, value, step, y position //
   controls.shear = newSlider("Shear", -10, 10, 0, 1, (height / 20) * 5);
   controls.size = newSlider("Aspect ratio", -5, 5, 0, 0.1, (height / 20) * 6);
   controls.spacing = newSlider("Letter spacing", 0, 50, 0, 1, (height / 20) * 8);
@@ -137,7 +137,7 @@ if (controls.size.value() > 0) {
 }
 // Manage the sliders / controllers // 
 
-function colorPicker() {
+function pickColor() {
   controls.color = createSelect(); // COLORS
   controls.color.position(10, (height / 20) * 1);
 
@@ -148,7 +148,7 @@ function colorPicker() {
   controls.color.input(renderText);
 }
 
-function styleText() { // FONT
+function pickFont() { // FONT
   controls.font = createSelect();
   controls.font.position(10, (height / 20) * 2);
 
@@ -159,7 +159,7 @@ function styleText() { // FONT
   controls.font.input(renderText);
 }
 
-function styleTextStyle() {
+function pickTextStyle() {
   controls.style = createSelect(); // FONT STYLE
   controls.style.position(10, (height / 20) * 3);
   for (const style of fontData.textStyles) {
