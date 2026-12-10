@@ -26,6 +26,10 @@ body {
   color: var(--ui-fg)
 }
 
+p {
+ justify-content: left;
+  align-content: left;
+}
 /* Shared base for everything p5 creates */
 select,
 input[type="range"],
@@ -71,7 +75,7 @@ input[type="checkbox"] {
   border-radius: var(--ui-radius);
   cursor: pointer;
   position: relative;
-  transition: background 0.15s, border-color 0.15s;
+  transition: 0.15s, border-color 0.15s;
 }
 
 input[type="checkbox"]:hover {

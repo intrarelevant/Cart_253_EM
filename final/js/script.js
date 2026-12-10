@@ -1,6 +1,6 @@
 "use strict";
 
-let displayText = "A";
+let displayText = "press ctrl-s to save";
 let fontData;
 
 let data = {
