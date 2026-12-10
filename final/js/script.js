@@ -37,7 +37,6 @@ async function setup() {
 
 // checkboxes
   checkboxScanlines();
-  checkboxStrokes();
 
 // This function will update whenever a slider is updated // 
   renderText();
@@ -49,20 +48,12 @@ function setupSliders() {
 //parameters:  labelText, min, max, value, step, y position //
   controls.shear = newSlider("Shear", -10, 10, 0, 1, (height / 20) * 5);
   controls.size = newSlider("Aspect ratio", -5, 5, 0, 0.1, (height / 20) * 6);
-  controls.spacing = newSlider("Letter spacing", 0, 50, 0, 1, (height / 20) * 8);
-  controls.blur = newSlider("Blur", 0, 5, 0.1, 0.1, (height / 20) * 9);
+  controls.spacing = newSlider("Displacement", 0, 50, 0, 1, (height / 20) * 7);
+  controls.blur = newSlider("Blur", 0, 5, 0, 0.1, (height / 20) * 8);
+  controls.stroke = newSlider("Stroke", 0, 10, 0, 0.1, (height / 20) * 9);
 }
 
-// generate the slider
-function newSlider(labelText, min, max, value, step, y) {
-  const label = createSpan(labelText);
-  label.position(10, y);
-  const slider = createSlider(min, max, value, step);
-  slider.position(110, y);
-  slider.size(100);
-  slider.input(renderText);
-  return slider;
-}
+
 
 //* MAIN FUNCTION TO DISPLAY ON SCREEN *// 
 function renderText() {
@@ -73,11 +64,8 @@ translate(width / 2, height / 2); // fixes issues caused by shear
 handleScale(); // handles scaling & shearing at canvas level
 // text properties // 
 fill(palette.text);
-noStroke();
-if (controls.stroke.checked()) {
-  strokeWeight(1);
-  stroke(palette.stroke);
-}
+stroke(palette.stroke);
+strokeWeight(controls.stroke.value());
 textStyle(controls.style.value());
 textFont(controls.font.value());
 textSize(Math.max(36, height / Math.max(displayText.length, 1)));
@@ -176,10 +164,15 @@ controls.scanlines.position(10, (height / 20) * 10);
 controls.scanlines.input(renderText);
 }
 
-function checkboxStrokes() { //STROKE/OUTLINE
-controls.stroke = createCheckbox("Stroke", false);
-controls.stroke.position(10, (height / 20) * 11);
-controls.stroke.input(renderText);
+// generate the sliders
+function newSlider(labelText, min, max, value, step, y) {
+  const label = createSpan(labelText);
+  label.position(10, y);
+  const slider = createSlider(min, max, value, step);
+  slider.position(110, y);
+  slider.size(100);
+  slider.input(renderText);
+  return slider;
 }
 
 // Manages the array with the text to display // 

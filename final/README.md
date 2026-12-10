@@ -4,6 +4,9 @@ An interactive typography tool built with p5.js. Type text directly onto the can
 
 Play with it [here](https://intrarelevant.github.io/Cart_253_EM/final/index.html).
 
+## Samples 
+
+![Menu](assets/sampleoutput.png)
 
 ## Features
  
@@ -20,7 +23,6 @@ Play with it [here](https://intrarelevant.github.io/Cart_253_EM/final/index.html
 
 ## Known limitations
  
-- Text is drawn on a single line and does not wrap.
 - The blur runs on the whole canvas after every letter, so it can get slow with long text or a large canvas.
 - Canvas size is based on the screen height, so the layout is designed for desktop displays.
 
