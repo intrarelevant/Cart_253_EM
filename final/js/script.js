@@ -16,10 +16,9 @@ let controls = {
   spacing: null,
   color: null,
   font: null,
-  fontStyle: null,
+  style: null,
   scanlines: null,
-  stroke: null,
-};
+  stroke: null,};
 
 async function setup() {
   // load the color palettes
@@ -28,19 +27,40 @@ async function setup() {
   angleMode(DEGREES);
   createCanvas(displayHeight * 0.95, displayHeight * 0.95);
   
-  // These functions create sliders // 
-  sliderBlur();
-  sliderShear();
+  // This function creates sliders //
+  setupSliders(); 
+
+
   colorPicker();
-  sliderSize()
   checkboxScanlines();
   checkboxStrokes();
-  sliderLetterSpacing();
   styleTextStyle();
   styleText();
 
   // This function will update whenever a slider is updated // 
   renderText();
+}
+
+s
+// additional sliders can be added here. 
+//parameters:  labelText, min, max, value, step, y position //
+
+function setupSliders() {
+  controls.shear = newSlider("Shear", -10, 10, 0, 1, (height / 20) * 5);
+  controls.size = newSlider("Aspect ratio", -5, 5, 0, 0.1, (height / 20) * 6);
+  controls.spacing = newSlider("Letter spacing", 0, 50, 0, 1, (height / 20) * 8);
+  controls.blur = newSlider("Blur", 0, 5, 0.1, 0.1, (height / 20) * 9);
+}
+
+// generate the slider
+function newSlider(labelText, min, max, value, step, y) {
+  const label = createSpan(labelText);
+  label.position(10, y);
+  const slider = createSlider(min, max, value, step);
+  slider.position(110, y);
+  slider.size(100);
+  slider.input(renderText);
+  return slider;
 }
 
 //* MAIN FUNCTION TO DISPLAY ON SCREEN *// 
@@ -57,7 +77,7 @@ if (controls.stroke.checked()) {
   strokeWeight(1);
   stroke(palette.stroke);
 }
-textStyle(styleSelect.value())
+textStyle(controls.style.value());
 textFont(controls.font.value());
 textSize(Math.max(36, height / Math.max(displayText.length, 1)));
 textWrap(WORD);
@@ -147,34 +167,6 @@ function styleTextStyle() {
   }
   controls.style.selected("NORMAL");
   controls.style.input(renderText);
-}
-
-function sliderShear() { // SHEAR
-  controls.shear = createSlider("Shear", -10, 10, 0);
-  controls.shear.position(10, (height / 20) * 5);
-  controls.shear.size(100);
-  controls.shear.input(renderText);
-}
-
-function sliderSize() { // ASPECT RATIO
-  controls.size = createSlider(-5, 5, 0, 0.1);
-  controls.size.position(10, (height / 20) * 6);
-  controls.size.size(100);
-  controls.size.input(renderText);
-}
-
-function sliderLetterSpacing() { // LETTER POSITION RANDOMNESS
-  controls.spacing = createSlider(0, 50, 0, 1);
-  controls.spacing.position(10, (height / 20) * 8);
-  controls.spacing.size(100);
-  controls.spacing.input(renderText);
-}
-
-function sliderBlur() { // BLUR
-  controls.blur = createSlider(0, 5, 0.1);
-  controls.blur.position(10, (height / 20) * 9);
-  controls.blur.size(100);
-  controls.blur.input(renderText);
 }
 
 function checkboxScanlines() { //SCANLINES
